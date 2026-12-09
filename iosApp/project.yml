@@ -1,0 +1,30 @@
+name: CopyCopy
+options:
+  bundleIdPrefix: com.purecopy
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+targets:
+  CopyCopy:
+    type: application
+    platform: iOS
+    sources:
+      - path: CopyCopy
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.purecopy.ios
+        INFOPLIST_FILE: CopyCopy/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+        OTHER_LDFLAGS: $(inherited) -framework ComposeApp
+        "FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]": $(inherited) $(SRCROOT)/../composeApp/build/bin/iosArm64/releaseFramework
+        "FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]": $(inherited) $(SRCROOT)/../composeApp/build/bin/iosSimulatorArm64/releaseFramework
